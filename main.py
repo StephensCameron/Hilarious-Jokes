@@ -9,6 +9,29 @@ from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import KFold
 
+import Respondent
+def main():
+    ### testing section ###
+    all_ratings_csv = pd.read_csv('jokeRatings.csv')
+    all_respondents = []
+    plt.close()
+    for i in range(0,5):
+        respondent = Respondent.Respondent(i, all_ratings_csv.iloc[i,:])
+        all_respondents.append(respondent)
+        print(respondent.get_response_array_naive())
+        print(respondent.get_response_array())
+        print(f'magnitude of normalized response array: {all_respondents[i].get_response_array().dot(all_respondents[i].get_response_array())}')
+        plt.scatter(np.arange(0,len(all_respondents[i].get_response_array())), all_respondents[i].get_response_array(), label=f'Respondent {i}')
+    plt.legend()
+    plt.show()
+    for i in range(0,4):
+        print('naive:')
+        print(all_respondents[i].__compare_naive__(all_respondents[i+1]))
+        print('normalized:')
+        print(all_respondents[i].__compare_normalized__(all_respondents[i+1]))
+
+
+    pass
 
 def main_execute():
     """
@@ -539,4 +562,4 @@ def plot_PCA_RMSE(xtrain, ytrain, xval, yval, n_components_list):
     plt.show()
 
 if __name__ == "__main__":
-    main_execute()
+    main()
