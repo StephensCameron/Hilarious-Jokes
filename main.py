@@ -10,6 +10,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import KFold
 
 import Survey_Module
+import my_Models
+
 def main():
     ### testing section ###
     all_ratings_df = pd.read_csv('jokeRatings.csv')
@@ -39,7 +41,7 @@ def main():
     print('done')
 
 
-    
+
     pass
 
 def main_execute():
