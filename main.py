@@ -9,14 +9,14 @@ from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import KFold
 
-import Respondent
+import Survey_Module
 def main():
     ### testing section ###
-    all_ratings_csv = pd.read_csv('jokeRatings.csv')
+    all_ratings_df = pd.read_csv('jokeRatings.csv')
     all_respondents = []
     plt.close()
     for i in range(0,5):
-        respondent = Respondent.Respondent(i, all_ratings_csv.iloc[i,:])
+        respondent = Survey_Module.Respondent(i, all_ratings_df.iloc[i,:])
         all_respondents.append(respondent)
         print(respondent.get_response_array_naive())
         print(respondent.get_response_array())
@@ -30,7 +30,16 @@ def main():
         print('normalized:')
         print(all_respondents[i].__compare_normalized__(all_respondents[i+1]))
 
+    ### now testing survey class ###
+    #joke_texts_df = pd.read_csv('jokeTexts.csv', delimiter='","')
+    #print(f'joke_texts_df head: {joke_texts_df.head()}')
+    survey = Survey_Module.Survey(all_ratings_df)
+    print(survey.respondents[0].get_response_array())
+    print(f"number of respondents in survey: {len(survey.respondents)}")
+    print('done')
 
+
+    
     pass
 
 def main_execute():
